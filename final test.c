@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -7,7 +6,7 @@
 
 void generateRandom(int arr[], int size);
 void printArray(int arr[], int size);
-int countEvent(int arr[], int size);
+int countEven(int arr[], int size);
 int countOdd(int arr[], int size);
 int findMax(int arr[], int size);
 int findMin(int arr[], int size);
@@ -18,7 +17,7 @@ double getAverage(int arr[], int size);
 int main() {
     int data[SIZE];
 
-    srand(time(0));  // 난수 시드 설정
+    srand(time(0));  // 시드 설정
 
     // 난수 생성 및 배열 초기화
     generateRandom(data, SIZE);
@@ -27,8 +26,8 @@ int main() {
     printf("생성된 난수:\n");
     printArray(data, SIZE);
 
-    // 배열 분석
-    printf("짝수 개수: %d\n", countEvent(data, SIZE));
+    // 분석 기능 호출
+    printf("짝수 개수: %d\n", countEven(data, SIZE));
     printf("홀수 개수: %d\n", countOdd(data, SIZE));
     printf("최댓값: %d\n", findMax(data, SIZE));
     printf("최솟값: %d\n", findMin(data, SIZE));
@@ -59,10 +58,9 @@ void printArray(int arr[], int size) {
 }
 
 // 짝수 개수
-int countEvent(int arr[], int size) {
+int countEven(int arr[], int size) {
     int i;
     int count = 0;
-
     for (i = 0; i < size; i++) {
         if (arr[i] % 2 == 0) {
             count++;
@@ -75,9 +73,8 @@ int countEvent(int arr[], int size) {
 int countOdd(int arr[], int size) {
     int i;
     int count = 0;
-
     for (i = 0; i < size; i++) {
-        if (arr[i] % 2 != 0) {
+        if (arr[i] % 2 == 1) {
             count++;
         }
     }
@@ -88,7 +85,6 @@ int countOdd(int arr[], int size) {
 int findMax(int arr[], int size) {
     int i;
     int max = arr[0];
-
     for (i = 1; i < size; i++) {
         if (arr[i] > max) {
             max = arr[i];
@@ -101,7 +97,6 @@ int findMax(int arr[], int size) {
 int findMin(int arr[], int size) {
     int i;
     int min = arr[0];
-
     for (i = 1; i < size; i++) {
         if (arr[i] < min) {
             min = arr[i];
@@ -113,7 +108,6 @@ int findMin(int arr[], int size) {
 // 10의 배수 출력
 void printMultiplesOf10(int arr[], int size) {
     int i;
-
     for (i = 0; i < size; i++) {
         if (arr[i] % 10 == 0) {
             printf("%d ", arr[i]);
@@ -122,14 +116,12 @@ void printMultiplesOf10(int arr[], int size) {
     printf("\n");
 }
 
-// 평균값 계산
+// 평균값
 double getAverage(int arr[], int size) {
     int i;
     int sum = 0;
-
     for (i = 0; i < size; i++) {
         sum += arr[i];
     }
-
     return (double)sum / size;
 }
