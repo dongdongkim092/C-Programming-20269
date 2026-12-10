@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -6,41 +7,41 @@
 
 void generateRandom(int arr[], int size);
 void printArray(int arr[], int size);
-int countEven(int arr[], int size);
+int countEvent(int arr[], int size);
 int countOdd(int arr[], int size);
 int findMax(int arr[], int size);
 int findMin(int arr[], int size);
 void printMultiplesOf10(int arr[], int size);
 double getAverage(int arr[], int size);
 
-// ¸ŞÀÎ ÇÔ¼ö
+// ë©”ì¸ í•¨ìˆ˜
 int main() {
     int data[SIZE];
 
-    srand(time(0));  // ½Ãµå ¼³Á¤
+    srand(time(0));  // ë‚œìˆ˜ ì‹œë“œ ì„¤ì •
 
-    // ³­¼ö »ı¼º ¹× ¹è¿­ ÃÊ±âÈ­
+    // ë‚œìˆ˜ ìƒì„± ë° ë°°ì—´ ì´ˆê¸°í™”
     generateRandom(data, SIZE);
 
-    // ¹è¿­ Ãâ·Â
-    printf("»ı¼ºµÈ ³­¼ö:\n");
+    // ë°°ì—´ ì¶œë ¥
+    printf("ìƒì„±ëœ ë‚œìˆ˜:\n");
     printArray(data, SIZE);
 
-    // ºĞ¼® ±â´É È£Ãâ
-    printf("Â¦¼ö °³¼ö: %d\n", countEven(data, SIZE));
-    printf("È¦¼ö °³¼ö: %d\n", countOdd(data, SIZE));
-    printf("ÃÖ´ñ°ª: %d\n", findMax(data, SIZE));
-    printf("ÃÖ¼Ú°ª: %d\n", findMin(data, SIZE));
+    // ë°°ì—´ ë¶„ì„
+    printf("ì§ìˆ˜ ê°œìˆ˜: %d\n", countEvent(data, SIZE));
+    printf("í™€ìˆ˜ ê°œìˆ˜: %d\n", countOdd(data, SIZE));
+    printf("ìµœëŒ“ê°’: %d\n", findMax(data, SIZE));
+    printf("ìµœì†Ÿê°’: %d\n", findMin(data, SIZE));
 
-    printf("10ÀÇ ¹è¼ö ¸ñ·Ï: ");
+    printf("10ì˜ ë°°ìˆ˜ ëª©ë¡: ");
     printMultiplesOf10(data, SIZE);
 
-    printf("Æò±Õ°ª: %.2f\n", getAverage(data, SIZE));
+    printf("í‰ê· ê°’: %.2f\n", getAverage(data, SIZE));
 
     return 0;
 }
 
-// ³­¼ö »ı¼º (1~100)
+// ë‚œìˆ˜ ìƒì„± (1~100)
 void generateRandom(int arr[], int size) {
     int i;
     for (i = 0; i < size; i++) {
@@ -48,7 +49,7 @@ void generateRandom(int arr[], int size) {
     }
 }
 
-// ¹è¿­ Ãâ·Â
+// ë°°ì—´ ì¶œë ¥
 void printArray(int arr[], int size) {
     int i;
     for (i = 0; i < size; i++) {
@@ -57,10 +58,11 @@ void printArray(int arr[], int size) {
     printf("\n");
 }
 
-// Â¦¼ö °³¼ö
-int countEven(int arr[], int size) {
+// ì§ìˆ˜ ê°œìˆ˜
+int countEvent(int arr[], int size) {
     int i;
     int count = 0;
+
     for (i = 0; i < size; i++) {
         if (arr[i] % 2 == 0) {
             count++;
@@ -69,22 +71,24 @@ int countEven(int arr[], int size) {
     return count;
 }
 
-// È¦¼ö °³¼ö
+// í™€ìˆ˜ ê°œìˆ˜
 int countOdd(int arr[], int size) {
     int i;
     int count = 0;
+
     for (i = 0; i < size; i++) {
-        if (arr[i] % 2 == 1) {
+        if (arr[i] % 2 != 0) {
             count++;
         }
     }
     return count;
 }
 
-// ÃÖ´ñ°ª
+// ìµœëŒ“ê°’
 int findMax(int arr[], int size) {
     int i;
     int max = arr[0];
+
     for (i = 1; i < size; i++) {
         if (arr[i] > max) {
             max = arr[i];
@@ -93,10 +97,11 @@ int findMax(int arr[], int size) {
     return max;
 }
 
-// ÃÖ¼Ú°ª
+// ìµœì†Ÿê°’
 int findMin(int arr[], int size) {
     int i;
     int min = arr[0];
+
     for (i = 1; i < size; i++) {
         if (arr[i] < min) {
             min = arr[i];
@@ -105,9 +110,10 @@ int findMin(int arr[], int size) {
     return min;
 }
 
-// 10ÀÇ ¹è¼ö Ãâ·Â
+// 10ì˜ ë°°ìˆ˜ ì¶œë ¥
 void printMultiplesOf10(int arr[], int size) {
     int i;
+
     for (i = 0; i < size; i++) {
         if (arr[i] % 10 == 0) {
             printf("%d ", arr[i]);
@@ -116,12 +122,14 @@ void printMultiplesOf10(int arr[], int size) {
     printf("\n");
 }
 
-// Æò±Õ°ª
+// í‰ê· ê°’ ê³„ì‚°
 double getAverage(int arr[], int size) {
     int i;
     int sum = 0;
+
     for (i = 0; i < size; i++) {
         sum += arr[i];
     }
+
     return (double)sum / size;
 }
