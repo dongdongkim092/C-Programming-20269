@@ -2,7 +2,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-int nain() {
+int main() {
     int grade;
     printf("학년을 입력하세요 : ");
     scanf("%d", &grade);
